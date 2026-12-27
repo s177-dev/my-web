@@ -1,0 +1,101 @@
+name: Daily Star Collect & Deploy (方案1：云端定时采集 + GitHub Pages)
+
+# 说明：本工作流属于「方案 1」现成模板。本地模式（方案 2）无需上传或启用它即可正常使用。
+# 想启用云端公网托管时，将代码推送到 GitHub 仓库并按 README.md「方案 1 迁移指南」开启 Pages 即可。
+
+on:
+  schedule:
+    # UTC 00:00 = 北京时间 08:00（GitHub Actions 定时任务可能延迟数分钟，属官方正常现象）
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: '抓取档位 (balanced / light / deep)'
+        required: false
+        default: 'balanced'
+      skip_ai:
+        description: '跳过 AI 中文简介生成'
+        required: false
+        default: false
+        type: boolean
+
+# 关键权限：
+# 1) contents: write 用于把轻量快照分片 snapshots/*.json 和静态榜单 JSON 提交回仓库；
+#    GitHub 新仓库默认 GITHUB_TOKEN 常为只读，缺少此项会报 push 403。
+# 2) pages: write / id-token: write 用于官方 GitHub Pages 部署。
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-star-collect
+  cancel-in-progress: false
+
+jobs:
+  collect-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: 拉取仓库代码与已有快照分片
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 24（自带 node:sqlite）
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: 安装依赖（allowBuilds 已在 pnpm-workspace.yaml 预声明）
+        run: pnpm install --frozen-lockfile
+
+      - name: 导入历史快照分片到临时 SQLite
+        run: pnpm run snapshots:import
+
+      - name: 执行每日全量采集并导出静态榜单 JSON
+        env:
+          # GitHub Actions 自动内置 Token，无需手动配置即可解锁 30次/分钟 Search 和 5000次/小时 Core
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 可选：如需 AI 中文简介，在仓库 Settings -> Secrets and variables -> Actions 添加以下 Secrets
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          ARGS="--export-static --profile=${{ github.event.inputs.profile || 'balanced' }}"
+          if [ "${{ github.event.inputs.skip_ai }}" == "true" ]; then ARGS="$ARGS --skip-ai"; fi
+          pnpm run collect -- $ARGS
+
+      - name: 提交今日快照分片与最新榜单 JSON 回仓库（历史分片不变，仓库不膨胀）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add snapshots public/data
+          if git diff --cached --quiet; then
+            echo "榜单与快照无变化，跳过提交"
+          else
+            git commit -m "chore(data): daily star snapshot $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: 构建静态前端（Vite 自动把 public/data 复制进 dist/web，base 已设为 './'）
+        env:
+          # 关键：让构建产物自动切换到「读静态 JSON」模式，无需手动改任何前端代码
+          VITE_DATA_MODE: static
+        run: pnpm run build
+
+      - name: 上传 GitHub Pages 静态产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/web
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

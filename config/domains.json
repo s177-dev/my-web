@@ -1,0 +1,365 @@
+{
+  "fetchConfig": {
+    "activeProfile": "balanced",
+    "profiles": {
+      "light": {
+        "minHotStars": 500,
+        "minRisingStars": 100,
+        "risingDays": 90,
+        "hotPagesPerQuery": 1,
+        "risingGlobalPages": 4,
+        "minRisingPerDomain": 10
+      },
+      "balanced": {
+        "minHotStars": 500,
+        "minRisingStars": 100,
+        "risingDays": 90,
+        "hotPagesPerQuery": 2,
+        "risingGlobalPages": 7,
+        "minRisingPerDomain": 15
+      },
+      "deep": {
+        "minHotStars": 500,
+        "minRisingStars": 100,
+        "risingDays": 90,
+        "hotPagesPerQuery": 5,
+        "risingGlobalPages": 12,
+        "minRisingPerDomain": 30
+      }
+    }
+  },
+  "globalRules": {
+    "excludeArchived": true,
+    "excludeForks": true,
+    "filterResourceRepos": true,
+    "resourceTopics": [
+      "awesome",
+      "awesome-list",
+      "awesome-lists",
+      "awesome-list-cn",
+      "books",
+      "book",
+      "free-books",
+      "free-programming-books",
+      "programming-books",
+      "ebook",
+      "ebooks",
+      "interview-questions",
+      "interview-preparation",
+      "interviews",
+      "interview",
+      "coding-interviews",
+      "cracking-the-coding-interview",
+      "leetcode-solutions",
+      "tutorials",
+      "tutorial",
+      "course",
+      "courses",
+      "learning-resources",
+      "cheatsheet",
+      "cheatsheets",
+      "roadmap",
+      "roadmaps",
+      "dotfiles",
+      "curriculum",
+      "learn-to-code",
+      "learn-to-program",
+      "coding-bootcamp",
+      "programming-curriculum"
+    ],
+    "resourceNamePatterns": [
+      "^awesome[-_]",
+      "[-_]awesome$",
+      "^awesome$",
+      "^free[-_]programming[-_]books",
+      "^interview[-_](questions|preparation)",
+      "^books$",
+      "^programming[-_]books$"
+    ],
+    "resourceDescriptionPatterns": [
+      "collective list of free apis",
+      "curated list of awesome",
+      "awesome list about",
+      "a collection of awesome",
+      "list of awesome",
+      "free programming books",
+      "coding interview questions"
+    ],
+    "whitelistRepos": [],
+    "blacklistRepos": []
+  },
+  "domains": [
+    {
+      "id": "ai",
+      "name": "AI 与大模型",
+      "icon": "🧠",
+      "enabled": true,
+      "hotQueries": ["topic:llm", "topic:artificial-intelligence"],
+      "matchTopics": [
+        "llm", "llms", "large-language-models", "large-language-model", "artificial-intelligence",
+        "machine-learning", "deep-learning", "ai-agents", "ai-agent", "agentic-ai", "agents",
+        "rag", "retrieval-augmented-generation", "gpt", "chatgpt", "openai", "anthropic", "claude",
+        "llama", "transformers", "diffusion", "stable-diffusion", "text-generation", "prompt-engineering",
+        "mcp", "model-context-protocol", "mcp-server", "pytorch", "tensorflow", "huggingface",
+        "fine-tuning", "multimodal", "computer-vision", "nlp", "natural-language-processing",
+        "speech-recognition", "tts", "generative-ai", "genai", "ollama", "vllm", "langchain",
+        "deepseek", "qwen", "embedding", "embeddings", "vector-search", "whisper", "ocr-ai"
+      ],
+      "matchKeywords": [
+        "llm", "llms", "large language model", "large language models", "ai agent", "ai agents",
+        "agentic", "rag", "gpt", "claude", "llama", "deepseek", "stable diffusion", "diffusion model",
+        "text-to-image", "text-to-speech", "speech-to-text", "transformer model", "fine-tuning",
+        "inference engine", "model inference", "prompt engineering", "model context protocol",
+        "neural network", "neural networks", "machine learning", "deep learning", "multimodal",
+        "language model", "ai model", "ai models"
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "前端开发",
+      "icon": "🎨",
+      "enabled": true,
+      "hotQueries": ["topic:react", "topic:frontend"],
+      "matchTopics": [
+        "frontend", "front-end", "react", "reactjs", "react-hooks", "nextjs", "next-js",
+        "vue", "vuejs", "vue3", "nuxt", "nuxtjs", "svelte", "sveltekit", "angular",
+        "solidjs", "qwik", "vite", "webpack", "rollup", "esbuild", "rspack", "parcel-bundler",
+        "tailwindcss", "tailwind", "css", "scss", "css-framework", "ui-components",
+        "component-library", "ui-library", "design-system", "design-systems", "web-components",
+        "micro-frontends", "microfrontend", "micro-frontends", "astro", "remix", "storybook",
+        "radix-ui", "shadcn-ui", "shadcn", "threejs", "d3js", "data-visualization", "htmx",
+        "javascript-framework", "typescript-library", "tanstack", "tanstack-query", "redux", "zustand"
+      ],
+      "matchKeywords": [
+        "frontend", "front-end", "react", "reactjs", "vue", "vuejs", "svelte", "next.js", "nextjs",
+        "nuxt", "nuxtjs", "angular", "solidjs", "ui component", "ui components", "component library",
+        "css framework", "tailwind", "design system", "design systems", "web component", "web components",
+        "micro-frontend", "micro-frontends", "bundler", "module bundler", "state management",
+        "javascript framework", "frontend framework", "data visualization library"
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "后端与架构",
+      "icon": "⚙️",
+      "enabled": true,
+      "hotQueries": ["topic:backend", "topic:microservices"],
+      "matchTopics": [
+        "backend", "back-end", "microservices", "microservice", "rest-api", "graphql", "grpc",
+        "rpc", "rpc-framework", "serverless", "spring-boot", "spring", "spring-framework",
+        "fastapi", "django", "flask", "nestjs", "nest", "express", "expressjs", "fastify", "koa",
+        "laravel", "rails", "ruby-on-rails", "gin", "gin-gonic", "echo-framework", "go-fiber",
+        "actix-web", "axum", "aspnetcore", "asp-net-core", "dotnet-core", "laravel-framework",
+        "message-queue", "message-broker", "rabbitmq", "kafka-streams", "nats", "api-gateway",
+        "microservice-architecture", "distributed-systems", "service-mesh", "middleware",
+        "web-framework", "backend-framework", "websocket", "websockets", "event-driven",
+        "cqrs", "ddd", "domain-driven-design", "clean-architecture", "hexagonal-architecture"
+      ],
+      "matchKeywords": [
+        "backend", "back-end", "microservice", "microservices", "api gateway", "rest api", "graphql",
+        "grpc", "message queue", "message broker", "web framework", "backend framework",
+        "server framework", "distributed system", "distributed systems", "service mesh",
+        "rpc framework", "event-driven", "domain-driven design", "clean architecture"
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "云原生与 DevOps",
+      "icon": "☁️",
+      "enabled": true,
+      "hotQueries": ["topic:kubernetes", "topic:docker"],
+      "matchTopics": [
+        "kubernetes", "k8s", "docker", "container", "containers", "containerization",
+        "devops", "devsecops", "ci-cd", "cicd", "continuous-integration", "continuous-delivery",
+        "terraform", "pulumi", "ansible", "helm", "helm-charts", "argocd", "argoproj", "fluxcd",
+        "gitops", "prometheus", "grafana", "monitoring", "observability", "opentelemetry",
+        "logging", "log-aggregation", "tracing", "cloud-native", "cloudnative",
+        "ingress", "ingress-controller", "service-mesh", "istio", "envoy-proxy", "envoy",
+        "nomad", "vault", "infrastructure-as-code", "iac", "proxmox", "lxc", "podman",
+        "containerd", "cncf", "cluster-management", "autoscaling", "chaos-engineering"
+      ],
+      "matchKeywords": [
+        "kubernetes", "k8s", "docker", "container runtime", "containers", "devops", "devsecops",
+        "ci/cd", "continuous integration", "continuous delivery", "continuous deployment",
+        "terraform", "infrastructure as code", "helm chart", "helm charts", "gitops", "observability",
+        "prometheus", "grafana", "cloud native", "cloud-native", "cluster management",
+        "monitoring system", "log aggregation", "distributed tracing"
+      ]
+    },
+    {
+      "id": "data",
+      "name": "数据与数据库",
+      "icon": "🗄️",
+      "enabled": true,
+      "hotQueries": ["topic:database", "topic:postgresql"],
+      "matchTopics": [
+        "database", "databases", "sql", "nosql", "newsql", "postgresql", "postgres", "mysql",
+        "sqlite", "sqlite3", "libsql", "duckdb", "clickhouse", "mongodb", "redis", "valkey",
+        "elasticsearch", "opensearch", "cassandra", "scylladb", "scylla", "cockroachdb", "tidb",
+        "rocksdb", "lmdb", "boltdb", "badger", "etcd", "vector-database", "vector-db", "vectordb",
+        "milvus", "qdrant", "weaviate", "chroma", "pgvector", "lancedb", "neo4j", "graph-database",
+        "graphdb", "timeseries", "time-series", "time-series-database", "timescaledb", "influxdb",
+        "victoriametrics", "data-engineering", "data-warehouse", "datawarehouse", "data-lake",
+        "lakehouse", "etl", "elt", "spark", "apache-spark", "flink", "apache-flink",
+        "airflow", "dagster", "prefect", "dbt", "data-pipeline", "data-pipelines",
+        "olap", "cdc", "change-data-capture", "sql-parser", "query-engine", "storage-engine"
+      ],
+      "matchKeywords": [
+        "database", "databases", "sql engine", "query engine", "vector database", "vector store",
+        "vector db", "data warehouse", "data lake", "lakehouse", "data pipeline", "data pipelines",
+        "etl pipeline", "data engineering", "olap", "key-value store", "key value store",
+        "embedded database", "stream processing", "sql parser", "storage engine", "time-series database",
+        "analytical database"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "效率与生产力工具",
+      "icon": "🛠️",
+      "enabled": true,
+      "hotQueries": ["topic:productivity", "topic:cli"],
+      "matchTopics": [
+        "productivity", "cli", "command-line", "command-line-tool", "cli-tool", "cli-tools",
+        "terminal", "terminal-based", "tui", "terminal-ui", "automation", "workflow", "workflows",
+        "note-taking", "notes-app", "markdown-editor", "knowledge-management", "pkm", "zettelkasten",
+        "obsidian", "self-hosted", "selfhosted", "productivity-tools", "productivity-tool",
+        "file-manager", "file-explorer", "text-editor", "neovim", "nvim", "vim-plugin", "emacs",
+        "zsh", "zsh-plugin", "bash", "shell", "shell-script", "launcher", "window-manager",
+        "tiling-window-manager", "clipboard", "clipboard-manager", "screenshot", "screenshots",
+        "ocr", "pdf", "pdf-tools", "pdf-editor", "pdf-converter", "converter", "downloader",
+        "video-downloader", "youtube-dl", "yt-dlp", "rss", "rss-reader", "calendar-app",
+        "todo-app", "todo-list", "task-manager", "kanban", "pomodoro", "keyboard-shortcuts",
+        "hotkey", "fuzzy-finder", "fzf", "search-tool", "file-search", "batch-rename", "unarchiver",
+        "archive-manager", "file-transfer", "sync-tool", "backup", "backup-tool"
+      ],
+      "matchKeywords": [
+        "command line", "command-line", "cli tool", "cli utility", "terminal", "tui",
+        "productivity", "workflow automation", "note-taking", "note taking", "self-hosted",
+        "self hosted", "file manager", "text editor", "screenshot tool", "ocr tool",
+        "pdf converter", "pdf editor", "downloader", "clipboard manager", "window manager",
+        "keyboard shortcut", "task manager", "rss reader", "app launcher", "automation tool",
+        "productivity tool", "knowledge management"
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "移动与桌面客户端",
+      "icon": "📱",
+      "enabled": true,
+      "hotQueries": ["topic:flutter", "topic:android"],
+      "matchTopics": [
+        "android", "android-app", "android-application", "android-library", "ios", "ios-app",
+        "ios-application", "iphone", "ipad", "ipados", "swift", "swiftui", "uikit",
+        "kotlin", "jetpack-compose", "android-jetpack", "compose", "compose-multiplatform",
+        "flutter", "flutter-app", "dart", "flutter-package", "react-native", "reactnative",
+        "expo", "ionic", "capacitor", "ionic-framework", "tauri", "tauri-app", "electron",
+        "electron-app", "electron-application", "desktop-app", "desktop-application", "desktop",
+        "mobile", "mobile-app", "mobile-apps", "mobile-application", "mobile-development",
+        "apk", "watchos", "wear-os", "winui", "winui3", "wpf", "qt", "qt5", "qt6",
+        "wxwidgets", "kmp", "kotlin-multiplatform", "macos-app", "windows-app", "linux-app",
+        "cross-platform-app", "crossplatform"
+      ],
+      "matchKeywords": [
+        "android app", "android application", "ios app", "ios application", "mobile app",
+        "mobile application", "mobile apps", "flutter", "react native", "swiftui",
+        "jetpack compose", "tauri", "electron", "desktop app", "desktop application",
+        "cross-platform desktop", "macos app", "windows app", "linux app",
+        "kotlin multiplatform", "android library", "flutter plugin", "flutter package"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "安全与隐私",
+      "icon": "🛡️",
+      "enabled": true,
+      "hotQueries": ["topic:security", "topic:cybersecurity"],
+      "matchTopics": [
+        "security", "cybersecurity", "cyber-security", "infosec", "information-security",
+        "pentesting", "penetration-testing", "pentest", "ethical-hacking", "hacking-tool",
+        "security-tools", "security-tool", "bug-bounty", "bugbounty", "vulnerability",
+        "vulnerabilities", "vulnerability-scanner", "vulnerability-detection", "cve",
+        "exploit", "exploits", "exploitation", "red-team", "redteam", "blue-team", "blueteam",
+        "osint", "reverse-engineering", "reversing", "malware", "malware-analysis",
+        "forensics", "dfir", "cryptography", "encryption", "privacy", "privacy-tools",
+        "anonymity", "tor-network", "vpn", "wireguard", "network-security", "web-security",
+        "appsec", "application-security", "cloud-security", "sast", "dast",
+        "fuzzing", "fuzzer", "sqli", "sql-injection", "xss", "nmap", "burpsuite",
+        "wireshark", "proxy-tool", "tls", "zero-knowledge", "zkp", "password-manager",
+        "2fa", "totp", "firewall", "ids", "intrusion-detection", "threat-intelligence",
+        "threat-detection", "siem", "security-audit", "static-analysis-security"
+      ],
+      "matchKeywords": [
+        "cybersecurity", "cyber security", "information security", "penetration test",
+        "penetration testing", "pentest", "vulnerability scanner", "vulnerability detection",
+        "security scanner", "security tool", "security tools", "reverse engineering",
+        "malware analysis", "malware", "exploit", "red team", "bug bounty", "osint",
+        "cryptography", "encryption", "network security", "web security", "appsec",
+        "fuzzing", "intrusion detection", "threat intelligence", "password manager",
+        "security audit", "security research"
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "编程语言与底层系统",
+      "icon": "💻",
+      "enabled": true,
+      "hotQueries": ["topic:programming-language", "topic:compiler"],
+      "matchTopics": [
+        "programming-language", "programming-languages", "compiler", "compilers",
+        "compiler-design", "interpreter", "interpreters", "bytecode-interpreter",
+        "lexer", "parser-generator", "llvm", "jit", "jit-compiler", "virtual-machine",
+        "bytecode", "runtime", "operating-system", "operating-systems", "osdev",
+        "kernel", "linux-kernel", "microkernel", "unix", "systems-programming",
+        "system-programming", "memory-management", "memory-allocator", "allocator",
+        "garbage-collection", "garbage-collector", "type-system", "typechecker",
+        "type-inference", "linker", "assembler", "assembly", "x86-64", "riscv",
+        "instruction-set", "emulator", "emulation", "hypervisor", "virtualization",
+        "qemu", "kvm", "wasm", "webassembly", "wasmtime", "wasmer", "ebpf", "bpf",
+        "io-uring", "tcp-ip", "network-stack", "http3", "quic", "filesystem",
+        "file-system", "distributed-storage", "consensus", "raft-algorithm", "paxos"
+      ],
+      "matchKeywords": [
+        "programming language", "compiler", "interpreter", "just-in-time", "jit compiler",
+        "virtual machine", "bytecode", "operating system", "operating systems", "kernel",
+        "systems programming", "system programming", "type system", "type checker",
+        "memory allocator", "garbage collector", "assembler", "emulator", "emulation",
+        "hypervisor", "virtualization", "webassembly", "wasm runtime", "network stack",
+        "file system", "consensus algorithm", "low-level", "systems library"
+      ]
+    },
+    {
+      "id": "gamedev",
+      "name": "游戏开发与图形音视频",
+      "icon": "🎮",
+      "enabled": true,
+      "hotQueries": ["topic:game-development", "topic:game-engine"],
+      "matchTopics": [
+        "game-development", "gamedev", "game-engine", "game-engines", "indie-game",
+        "opensource-game", "open-source-game", "godot", "godot-engine", "godot4",
+        "unity", "unity3d", "unreal-engine", "unreal", "ue4", "ue5", "bevy", "bevyengine",
+        "pygame", "love2d", "lwjgl", "sdl", "sdl2", "sdl3", "glfw", "sfml", "raylib",
+        "graphics", "computer-graphics", "rendering", "renderer", "real-time-rendering",
+        "shader", "shaders", "shader-programming", "glsl", "hlsl", "wgsl", "opengl",
+        "opengl-es", "vulkan", "directx", "directx12", "dx12", "metal-graphics", "webgpu",
+        "webgl", "webgl2", "babylonjs", "pixijs", "raytracing", "ray-tracing",
+        "path-tracing", "rasterization", "pbr", "physically-based-rendering",
+        "3d-graphics", "3d-engine", "3d-renderer", "blender", "blender-addon", "blender3d",
+        "cad", "cad-software", "voxel", "procedural-generation", "pcg", "ecs",
+        "entity-component-system", "physics-engine", "gameplay", "game-ai",
+        "gltf", "gltf2", "audio-engine", "dsp", "synthesizer", "software-synthesizer",
+        "sound-synthesis", "music-production", "midi", "audio-processing",
+        "video-processing", "ffmpeg", "codec", "codecs", "h264", "h265", "av1",
+        "video-encoding", "rtmp", "video-streaming", "image-processing", "opencv"
+      ],
+      "matchKeywords": [
+        "game engine", "game development", "game dev", "indie game", "open source game",
+        "graphics engine", "renderer", "rendering engine", "shader", "ray tracing",
+        "raytracing", "path tracing", "vulkan", "opengl", "webgpu", "3d engine",
+        "3d graphics", "procedural generation", "entity component system", "physics engine",
+        "audio synthesis", "audio engine", "digital signal processing", "video codec",
+        "video processing", "image processing", "blender addon", "video encoding",
+        "audio dsp", "computer graphics"
+      ]
+    }
+  ]
+}
