@@ -1,2 +1,7 @@
 allowBuilds:
   esbuild: true
+# 保留 pnpm 默认的新包 24 小时供应链冷却保护，仅精确豁免以下已核对、刚发布未满 24h 的基础间接依赖
+minimumReleaseAgeExclude:
+  - ajv@8.21.0
+  - fast-deep-equal@3.1.5
+  - style-to-object@2.0.4

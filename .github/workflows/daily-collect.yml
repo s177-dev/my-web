@@ -49,10 +49,10 @@ jobs:
         with:
           node-version: '24'
 
-      - name: 安装 pnpm
+      - name: 安装 pnpm（锁定与本地一致的 11.22.0，避免新版 pnpm 默认策略漂移）
         uses: pnpm/action-setup@v4
         with:
-          version: 11
+          version: 11.22.0
 
       - name: 安装依赖（allowBuilds 已在 pnpm-workspace.yaml 预声明）
         run: pnpm install --frozen-lockfile
